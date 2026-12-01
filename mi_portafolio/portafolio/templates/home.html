@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loreto Bustos | Portafolio Dev 🐱</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">🐱 Loreto Bustos</a>
+            <ul class="nav-links">
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#habilidades">Tecnologías</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="/admin" class="btn-admin">⚙️ Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Alertas de Django -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alerta">
+                    🐾 <strong>¡Miau!</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Hero Section -->
+        <section id="sobre-mi" class="hero">
+            <div class="cat-avatar">🐈‍⬛</div>
+            <span class="badge-role">✨ Desarrolladora Back End & Full Stack</span>
+            <h1>Hola, soy Loreto Bustos</h1>
+            <p class="hero-sub">@loretobustos &bull; +280 Repositorios &bull; Código con café y gatos ☕🐾</p>
+            <p class="hero-desc">
+                Construyo aplicaciones web escalables y seguras con <strong>Python y Django</strong> en el servidor, combinadas con interfaces dinámicas en <strong>Vue.js, JavaScript y HTML/CSS</strong>.
+            </p>
+            <div class="hero-buttons">
+                <a href="#proyectos" class="btn btn-primary">🚀 Ver Proyectos</a>
+                <a href="https://github.com" target="_blank" class="btn btn-outline">🐙 GitHub (@loretobustos)</a>
+            </div>
+        </section>
+
+        <!-- Habilidades Técnicas -->
+        <section id="habilidades">
+            <div class="section-header">
+                <h2>🐾 Mi Caja de Herramientas</h2>
+            </div>
+            <div class="grid-4">
+                <div class="card skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python & Django</h3>
+                    <p>Django ORM, MVT, Forms, Seguridad y Panel Admin.</p>
+                </div>
+                <div class="card skill-card">
+                    <div class="skill-icon">💚</div>
+                    <h3>Vue.js & JavaScript</h3>
+                    <p>Desarrollo de aplicaciones reactivas y componentes web.</p>
+                </div>
+                <div class="card skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>HTML5 & CSS3</h3>
+                    <p>Maquetación semántica y diseño responsivo moderno.</p>
+                </div>
+                <div class="card skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Bases de Datos & Git</h3>
+                    <p>SQL, SQLite, control de versiones con Git y GitHub.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section id="proyectos">
+            <div class="section-header">
+                <h2>😻 Proyectos Destacados</h2>
+                <span class="tech-tag">{{ proyectos|length }} proyectos activos</span>
+            </div>
+            <div class="grid-3">
+                {% for proyecto in proyectos %}
+                <div class="card">
+                    <div>
+                        <span class="tech-tag">🐾 {{ proyecto.tecnologias }}</span>
+                    </div>
+                    <h3>{{ proyecto.titulo }}</h3>
+                    <p>{{ proyecto.descripcion }}</p>
+                    {% if proyecto.url_github %}
+                        <a href="{{ proyecto.url_github }}" target="_blank" class="btn btn-dark">Ver Código en GitHub</a>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="card" style="grid-column: 1 / -1; text-align: center;">
+                    <div class="skill-icon">😿</div>
+                    <h3>Aún no hay proyectos cargados</h3>
+                    <p>Entra a Django Admin para agregar tus repositorios.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto">
+            <div class="contact-box">
+                <div class="contact-header">
+                    <div style="font-size: 2.5rem;">🐈✉️</div>
+                    <h2>Envíame un Mensaje</h2>
+                    <p>¿Tienes alguna consulta o propuesta? Escríbeme aquí abajo.</p>
+                </div>
+                <div class="contact-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            Enviar Mensaje 🐾
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.5rem; margin-bottom: 0.5rem;">🐱💻✨</p>
+        <p>Hecho con código y ronroneos por <strong>Loreto Bustos</strong> &copy; 2026</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+            <a href="https://github.com" target="_blank">GitHub (@loretobustos)</a> &bull; <a href="#sobre-mi">Volver arriba ↑</a>
+        </p>
+    </footer>
+
+</body>
+</html>
